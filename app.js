@@ -12,12 +12,12 @@ function verificarIntento() {
     let numeroUsuario = parseInt(document.getElementById('valorUsuario').value);
     
     if (numeroUsuario === numeroSecreto) {
-        asignarTextoElemento('p',`acertaste el numero en ${intentos} ${(intentos === 1) ? 'vez' : 'veces'}`);
+        asignarTextoElemento('p',`¡Acertaste el numero en ${intentos} ${(intentos === 1) ? 'vez' : 'veces'}!`);
         document.getElementById('reiniciar').removeAttribute('disabled');
     } else {
         // el usuario no acertó.
         if (numeroUsuario > numeroSecreto) {
-            asignarTextoElemento('p','el número secreto es menor');
+            asignarTextoElemento('p','El número secreto es menor');
         } else {
             asignarTextoElemento('p', 'el número secreto es mayor');
         }
@@ -52,7 +52,7 @@ function generarNumeroSecreto() {
 
 function condicionesIniciales() {
     asignarTextoElemento('h1','juego del número secreto');
-    asignarTextoElemento('p',`ecribe un numero del 1 al ${numeroMaximo}`);
+    asignarTextoElemento('p',`Indica un numero del 1 al ${numeroMaximo}`);
     numeroSecreto = generarNumeroSecreto();
     intentos = 1;
 }
